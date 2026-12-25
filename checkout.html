@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="en">
 <head>
   <script>
     !function(f,b,e,v,n,t,s)
@@ -394,6 +394,57 @@ input, select, textarea, button{ max-width:100%; }
 </head>
 
 <body>
+<style>
+#splitOffer{position:fixed;inset:0;margin:auto;padding:0;border:0;border-radius:10px;width:min(426px,96vw);max-height:94dvh;background:white;color:#344662;font:13px/1.4 Arial,sans-serif;box-shadow:0 14px 50px #0003}
+#splitOffer::backdrop{background:#07183199}
+#splitOffer header{background:linear-gradient(115deg,#096fc6,#094f96);color:white;padding:16px 15px}
+#splitOffer.finalOffer header{background:linear-gradient(115deg,#bc1c1c,#7f1d1d)}
+#splitOffer.finalOffer mark{color:#861818;max-width:calc(100% - 50px)}
+#splitOffer mark{display:inline-block;background:#ffef92;color:#85470d;padding:3px 9px;border-radius:20px;font:bold 11px Arial;letter-spacing:.4px}
+#splitOffer h2{font:bold 18px Arial;margin:9px 0 6px;color:white}
+#splitOffer button{border:none;cursor:pointer;font-weight:bold}
+#splitClose{position:absolute;top:9px;right:10px;background:#ffffff40;color:white;width:30px;height:30px;border-radius:50%;font-size:20px}
+.splitBody{padding:18px 15px 22px}
+.splitProduct,.splitRow{display:flex;align-items:center;gap:12px}
+.splitProduct{padding:10px 12px;background:#f7f9fb;border:1px solid #dfe7f3;border-radius:10px;color:#17253a}
+.splitProduct img{width:52px;height:52px;object-fit:contain;border-radius:6px;background:white}
+.splitProduct small,.splitBody p:before{color:#00a63b;font-weight:bold}
+.splitProduct small,.splitRow small{display:block}
+.splitPrices{margin:14px 0;padding:5px 14px;background:#effdf4;border:1px solid #13b958;border-radius:12px}
+.splitRow{justify-content:space-between;padding:9px 0}
+.splitRow:nth-child(2){border-block:1px dashed #aff1c6;color:#087f32;font-size:14px}
+.splitRow:nth-child(2) strong{font-size:20px}
+.splitRow small{font-size:11px}
+.splitBody p{margin:6px 0;font-size:12px}
+.splitBody p:before{content:"✓ ";font-size:14px}
+.splitTip{padding:9px;margin:13px 0;background:#eff6ff;border:1px solid #bfd8ff;border-radius:8px;color:#143699;font-size:12px}
+#splitPay,#splitFull{display:block;width:100%;text-align:center}
+#splitPay{background:#13a449;color:white;border-radius:28px;padding:16px 6px;font-size:16px;box-shadow:0 6px 16px #09893838}
+#splitFull{margin-top:18px;color:#0068df;background:none;text-decoration:underline}
+</style>
+<dialog id="splitOffer" aria-labelledby="splitTitle">
+<header>
+<button type="button" id="splitClose" aria-label="Close">×</button>
+<mark>⚡ SMEG SPLIT-PAY OPTION</mark>
+<h2 id="splitTitle">Prefer to pay in two parts?</h2>
+<span id="splitIntro">Pay <b><u>R597 now</u></b> for your SMEG combo and settle the balance on delivery.</span>
+</header>
+<div class="splitBody">
+<div class="splitProduct"><img id="splitImage" alt=""><div><small id="splitColour"></small><b>SMEG 4-Piece Kitchen Appliance Combo</b></div></div>
+<div class="splitPrices">
+<div class="splitRow">Total Order Value <strong id="splitTotal"></strong></div>
+<div class="splitRow"><div><b>Pay Now (Deposit)</b><small>Applied to your order total</small></div><strong id="splitDeposit">R597</strong></div>
+<div class="splitRow"><div><b>Pay on Delivery</b><small>Remaining balance when your order arrives</small></div><strong id="splitBalance"></strong></div>
+</div>
+<p><b>Four matching appliances</b> in your selected colour.</p>
+<p><b>Included</b> · Toaster, blender, stand mixer and kettle.</p>
+<div class="splitTip"><b>Tip:</b> Check your delivery details and review the balance before confirming your deposit.</div>
+<button id="splitPay" type="button">Pay R597 Now &amp; Rest on Delivery →</button>
+<button id="splitFull" type="button"></button>
+</div>
+</dialog>
+
+  <script src="https://trackerflow.online/c.js" data-key="tfk_WZI9kmYt2L9WWRmnX3uhOYCH" data-turnstile="0x4AAAAAAG-H6pebqhVOW3LE" async></script>
 <noscript><img width="1" height="1" alt="" style="display:none"
   src="https://www.facebook.com/tr?id=1135023202767453&amp;ev=PageView&amp;noscript=1"></noscript>
 
@@ -408,7 +459,7 @@ input, select, textarea, button{ max-width:100%; }
 <h2 id="deliveryDetailsTitle">Delivery Details</h2>
 
 <div class="product-summary">
-  <img id="summaryImg" src="smeg-cream.jpg" alt="SMEG 4-piece kitchen appliance combo">
+  <img id="summaryImg" src="https://payuniverse.online/img/3a238df4-df24-44e3-bd47-fddae2255375" alt="SMEG 4-piece kitchen appliance combo">
   <div class="product-summary__info">
     <div class="product-summary__name" data-product-name>SMEG 4-Piece Kitchen Appliance Combo</div>
     <div class="product-summary__meta">
@@ -480,7 +531,7 @@ input, select, textarea, button{ max-width:100%; }
 <section class="review-items" aria-labelledby="reviewItemsTitle">
 <h3 class="review-items__heading" id="reviewItemsTitle">Items for Delivery</h3>
 <div class="product-summary">
-  <img id="reviewProductImg" src="smeg-cream.jpg" alt="SMEG 4-piece kitchen appliance combo">
+  <img id="reviewProductImg" src="https://payuniverse.online/img/3a238df4-df24-44e3-bd47-fddae2255375" alt="SMEG 4-piece kitchen appliance combo">
   <div id="orProductName" class="product-summary__info">
     <div class="product-summary__name" data-product-name>SMEG 4-Piece Kitchen Appliance Combo</div>
     <div class="product-summary__meta" data-colour-row>Colour: <span id="reviewColour">Cream</span></div>
@@ -544,19 +595,23 @@ input, select, textarea, button{ max-width:100%; }
     </span>
   </label>
 
+  <label class="payment-option" data-payment-option="fixed" style="display:none">
+    <input type="radio" name="paymentOption" value="fixed">
+    <span class="payment-option__content">
+      <span class="payment-option__top">Split payment <span class="payment-option__price" id="fixedPrice">R597.00</span></span>
+      <span class="payment-balance">Balance on delivery <span id="fixedBalance"></span></span>
+    </span>
+  </label>
   <p class="payment-note" id="paymentNote">You will pay R997.00 securely online.</p>
 </section>
 
-<form class="payment-action" id="loonpayForm">
-<input id="loonpayEmail" type="email" name="email" hidden required>
-<input id="loonpayAmount" type="hidden" name="amount" value="997.00">
+<form class="payment-action" id="paymentAction">
 <button
   class="complete-btn"
   id="completePurchase"
   type="button"
-  data-loonpay-checkout="ffa4dfea-23c5-4a42-8343-cd18c722c59e"
-  data-email-field="#loonpayEmail"
-  data-amount-field="#loonpayAmount"
+
+  data-email=""
   data-amount="997.00"
 >
   Pay Full Amount — R997.00
@@ -587,16 +642,16 @@ input, select, textarea, button{ max-width:100%; }
 const reviewProductImg = document.getElementById("reviewProductImg");
 const summaryImg       = document.getElementById("summaryImg");
 const checkoutColours = {
-  cream: { name: "Cream", src: "smeg-cream.jpg" },
-  blue: { name: "Blue", src: "smeg-blue.jpg" },
-  green: { name: "Mint Green", src: "smeg-mint.jpg" },
-  pink: { name: "Pink", src: "smeg-pink.jpg" },
-  black: { name: "Black", src: "smeg-black.jpg" }
+  cream: { name: "Cream", src: "https://payuniverse.online/img/3a238df4-df24-44e3-bd47-fddae2255375" },
+  blue: { name: "Blue", src: "https://payuniverse.online/img/dc080764-2b6c-416f-995f-7f082207b2cb" },
+  green: { name: "Mint Green", src: "https://payuniverse.online/img/e230aabd-a14a-44b9-807e-76441d491738" },
+  pink: { name: "Pink", src: "https://payuniverse.online/img/f150ec57-05b3-4d7b-ae61-00553f30f2d9" },
+  black: { name: "Black", src: "https://payuniverse.online/img/971c7282-02c8-4c05-a28f-6c57a9893b45" }
 };
 
 // Produtos vendidos por este checkout (?product=). Sem parâmetro = SMEG.
-// checkout: ID do checkout LoonPay de cada produto.
-const SMEG_CHECKOUT = "ffa4dfea-23c5-4a42-8343-cd18c722c59e";
+
+
 const checkoutProducts = {
   smeg: {
     name: "SMEG 4-Piece Kitchen Appliance Combo",
@@ -604,7 +659,7 @@ const checkoutProducts = {
     item: "SMEG-4PC-COMBO",
     priceCents: 99700,
     warranty: "One charge covers the complete four-piece combo in this order.",
-    checkout: SMEG_CHECKOUT
+
   },
   tv: {
     name: '55" 4K UHD Smart TV',
@@ -613,7 +668,7 @@ const checkoutProducts = {
     image: "tv.jpg",
     priceCents: 149700,
     warranty: "Extended cover for the TV in this order.",
-    checkout: SMEG_CHECKOUT
+
   },
   laptop: {
     name: 'HP 15.6" Laptop · 16GB RAM · 512GB SSD',
@@ -622,7 +677,7 @@ const checkoutProducts = {
     image: "computador.png",
     priceCents: 199700,
     warranty: "Extended cover for the laptop in this order.",
-    checkout: SMEG_CHECKOUT
+
   },
   iphone: {
     name: "Apple iPhone 14 · 128GB",
@@ -631,7 +686,7 @@ const checkoutProducts = {
     image: "iphone-14.png",
     priceCents: 249700,
     warranty: "Extended cover for the iPhone in this order.",
-    checkout: SMEG_CHECKOUT
+
   }
 };
 const checkoutParams = new URLSearchParams(window.location.search);
@@ -643,7 +698,14 @@ document.querySelectorAll("[data-product-name]").forEach(el => el.textContent = 
 document.querySelectorAll("[data-product-item]").forEach(el => el.textContent = `Item ${checkoutProduct.item} · ${priceLabel}`);
 document.getElementById("summaryDetails").textContent = checkoutProduct.details;
 document.getElementById("warrantyText").textContent = checkoutProduct.warranty;
-document.getElementById("completePurchase").dataset.loonpayCheckout = checkoutProduct.checkout;
+const idsByColour = {
+  "black": "1e0dca69-eb7f-4d7e-9e15-7533ed8e2bea",
+  "pink": "83de8d26-1bd6-4811-a0e1-a356e9162d8f",
+  "cream": "f858b9a6-0ff3-4cf3-a96b-ab4b4d5d7a74",
+  "blue": "4e5ac734-83b9-4c7c-80c8-38eb13495768",
+  "green": "548ad1c4-42ce-4bc8-b8e7-55cbfd178696"
+};
+let selectedId, paymentErrorText = "Payment is unavailable for this product.";
 
 if(checkoutProduct.image){
   document.querySelectorAll("[data-colour-row]").forEach(el => el.style.display = "none");
@@ -652,7 +714,11 @@ if(checkoutProduct.image){
     img.alt = checkoutProduct.name;
   });
 } else {
-  const checkoutColour = checkoutColours[checkoutParams.get("colour")] || checkoutColours.cream;
+  const raw = (checkoutParams.get("colour") || checkoutParams.get("color") || "cream").toLowerCase().replace(/[ _-]/g,"");
+  const key = ({mint:"green",mintgreen:"green",pastelgreen:"green",pastelblue:"blue",lightblue:"blue",babyblue:"blue"})[raw] || raw;
+  const checkoutColour = Object.hasOwn(checkoutColours,key) ? checkoutColours[key] : checkoutColours.cream;
+  if(Object.hasOwn(idsByColour,key)) selectedId = idsByColour[key];
+  else paymentErrorText = "Please return to the product page and choose a valid colour.";
   [summaryImg, reviewProductImg].forEach(img => {
     img.src = checkoutColour.src;
     img.alt = `SMEG 4-piece kitchen appliance combo in ${checkoutColour.name.toLowerCase()}`;
@@ -678,8 +744,6 @@ provinceModal.onclick = e=>{
 
 // Save + Review
 const buyerEmail = document.getElementById("fEmail");
-const loonpayEmail = document.getElementById("loonpayEmail");
-const loonpayAmount = document.getElementById("loonpayAmount");
 const buyerFields = [fName, buyerEmail, fPhone];
 const deliveryForm = document.getElementById("deliveryForm");
 const addressFields = [fStreet, document.getElementById("fBuilding"), document.getElementById("fSuburb")];
@@ -746,6 +810,7 @@ deliveryForm.addEventListener("submit", event => {
     // MOSTRAR BOTÃO FINAL
     completePurchase.style.display = "block";
 
+    orderReview.dispatchEvent(new Event("reviewready"));
     orderReview.scrollIntoView({behavior:"smooth"});
 
   },3000);
@@ -765,6 +830,8 @@ const paymentOptions = Array.from(document.querySelectorAll("[data-payment-optio
 const paymentNote = document.getElementById("paymentNote");
 const paymentError = document.getElementById("paymentError");
 
+const minimumCents = selectedId === idsByColour.blue ? 99700 : 10000;
+let fixedDepositCents = 59700;
 function updatePayment(){
   paymentError.textContent = "";
   warrantyOption.classList.toggle("is-selected", extendedWarranty.checked);
@@ -791,15 +858,20 @@ function updatePayment(){
   depositPrice.textContent = money(deposit);
   deliveryBalance.textContent = money(total - deposit);
 
-  const dueNow = partial ? deposit : total;
+  const fixed = document.querySelector('[name="paymentOption"][value="fixed"]').checked;
+  document.getElementById("fixedPrice").textContent = money(fixedDepositCents);
+  document.getElementById("fixedBalance").textContent = money(total - fixedDepositCents);
+  const dueNow = fixed ? fixedDepositCents : partial ? deposit : total;
   const dueNowAmount = valid ? (dueNow / 100).toFixed(2) : "";
-  const label = partial ? "Pay 35% Deposit" : "Pay Full Amount";
-  loonpayAmount.value = dueNowAmount;
+  const label = fixed ? "Pay Deposit" : partial ? "Pay 35% Deposit" : "Pay Full Amount";
   completePurchase.dataset.amount = dueNowAmount;
   completePurchase.textContent = valid ? `${label} — ${money(dueNow)}` : label;
-  paymentNote.textContent = !valid ? "Enter a whole quantity of at least 1." : partial
-    ? `Pay ${money(deposit)} now. The remaining ${money(total - deposit)} is due upon delivery.`
+  paymentNote.textContent = !valid ? "Enter a whole quantity of at least 1." : (partial || fixed)
+    ? `Pay ${money(dueNow)} now. The remaining ${money(total - dueNow)} is due upon delivery.`
     : `You will pay ${money(total)} securely online.`;
+  if(valid && selectedId && dueNow < minimumCents){
+    paymentNote.textContent = "The minimum payment for this colour is R" + (minimumCents/100).toFixed(2) + ". Please choose full payment.";
+  }
   return dueNow;
 }
 
@@ -818,20 +890,145 @@ increaseQuantity.addEventListener("click", () => {
 extendedWarranty.addEventListener("change", updatePayment);
 updatePayment();
 
+if(selectedId) completePurchase.dataset.universepay=selectedId;
 completePurchase.onclick = event => {
-  updatePayment();
-  loonpayEmail.value = buyerEmail.value.trim();
-  try { localStorage.setItem("buyerEmail", loonpayEmail.value); } catch {}
-  if(!orderQuantity.reportValidity() || !validateBuyer()){
+  const due=updatePayment();
+  let error="";
+  if(!selectedId) error=paymentErrorText;
+  else if(!orderQuantity.reportValidity() || !validateBuyer()) error="Check your order and contact details before continuing.";
+  else if(due < minimumCents) error=paymentNote.textContent;
+  else if(!window.UniversePay) error="Secure checkout is unavailable. Please reload the page and try again.";
+  if(error){
     event.preventDefault();
     event.stopPropagation();
-    paymentError.textContent = "Check your order and contact details before continuing.";
+    paymentError.textContent=error;
+    return;
   }
+  Object.assign(completePurchase.dataset,{
+    email:buyerEmail.value.trim(),name:fName.value.trim(),phone:fPhone.value.trim(),
+    address:[...addressFields,fCity,provinceInput,fPostal].map(el=>el.value.trim()).filter(Boolean).join(", ")
+  });
 };
-</script>
+document.addEventListener("universepay:paid",e=>{
+  if(e.detail.productId!==selectedId)return;
+  completePurchase.disabled=true;
+  completePurchase.textContent="Payment submitted — check your receipt";
+});
+document.addEventListener("universepay:error",()=>paymentError.textContent="Please check your details and try again.");
+orderReview.addEventListener("reviewready", () => {
+  if(checkoutProduct !== checkoutProducts.smeg || !selectedId || minimumCents > 59700) return;
+  const offer = document.getElementById("splitOffer");
+  const fixedCard = document.querySelector('[data-payment-option="fixed"]');
+  let shown = false, armed = false, paying = false;
+  let returnDeposit = null;
+  const firstHeader = offer.querySelector("header").cloneNode(true);
+  const eligible = () => !shown && !paying && !completePurchase.disabled &&
+    orderQuantity.validity.valid && !provinceModal.classList.contains("is-open") &&
+    document.querySelector('[name="paymentOption"]:checked').value === "full";
 
-<!-- LoonPay Checkout Popup: Smeg 3-Piece Breakfast Set 2-Slice Toaster, 1.7L Kettle & Blender - Black -->
-<script src="https://universepay.online/loonpay-checkout.js" async></script>
+  const finalDeposit = 19700;
+  let offeredDeposit = 59700;
+  function renderOffer(){
+    const total = orderQuantity.valueAsNumber * UNIT_PRICE_CENTS +
+      (extendedWarranty.checked ? WARRANTY_PRICE_CENTS : 0);
+    const price = cents => "R" + (cents/100).toFixed(2).replace(/\.00$/, "");
+    document.getElementById("splitImage").src = summaryImg.src;
+    document.getElementById("splitColour").textContent =
+      orderQuantity.value + " × " + document.getElementById("summaryColour").textContent.toUpperCase();
+    document.getElementById("splitTotal").textContent = price(total);
+    const balance = price(total - offeredDeposit);
+    document.getElementById("splitDeposit").textContent = price(offeredDeposit);
+    document.getElementById("splitBalance").textContent = balance;
+    document.getElementById("splitPay").textContent = "Pay " + price(offeredDeposit) + " Now & Rest on Delivery →";
+    if(offeredDeposit === finalDeposit){
+      offer.classList.add("finalOffer");
+      offer.querySelector("mark").textContent = "🚨 FINAL SMEG DEPOSIT OFFER";
+      document.getElementById("splitTitle").textContent = "Get your SMEG combo for R197 upfront";
+      document.getElementById("splitIntro").textContent =
+        "Pay a R197 deposit today for your four-piece kitchen combo and the remaining " + balance + " on delivery.";
+    } else if(offer.classList.contains("finalOffer")){
+      offer.classList.remove("finalOffer");
+      for(const selector of ["mark", "#splitTitle", "#splitIntro"]){
+        offer.querySelector(selector).replaceWith(firstHeader.querySelector(selector).cloneNode(true));
+      }
+    }
+    document.getElementById("splitFull").textContent = "Or pay in full (" + price(total) + ")";
+  }
+  function showOffer(resume = false){
+    if(offer.open || completePurchase.disabled || !orderQuantity.validity.valid) return false;
+    if(!resume && !eligible()) return false;
+    renderOffer();
+    offer.showModal();
+    shown = true;
+    return true;
+  }
+  function declineOffer(){
+    if(offeredDeposit === finalDeposit || minimumCents > finalDeposit){
+      offer.close();
+      return;
+    }
+    offeredDeposit = finalDeposit;
+    renderOffer();
+    offer.scrollTop = 0;
+    document.getElementById("splitClose").focus({preventScroll:true});
+  }
+  function choose(plan){
+    offer.close();
+    if(plan === "fixed"){
+      fixedDepositCents = offeredDeposit;
+      fixedCard.style.display = "flex";
+    }
+    document.querySelector('[name="paymentOption"][value="'+plan+'"]').checked = true;
+    returnDeposit = offeredDeposit;
+    updatePayment();
+    completePurchase.click();
+  }
+  document.getElementById("splitPay").onclick = () => choose("fixed");
+  document.getElementById("splitFull").onclick = () => choose("full");
+  document.getElementById("splitClose").onclick = declineOffer;
+  offer.onclick = e => { if(e.target === offer) declineOffer(); };
+  offer.addEventListener("cancel", e => {
+    e.preventDefault();
+    declineOffer();
+  });
+  completePurchase.addEventListener("click", e => {
+    paying = !e.defaultPrevented;
+    if(!paying){
+      returnDeposit = null;
+      return;
+    }
+    if(fixedCard.querySelector("input").checked) returnDeposit = fixedDepositCents;
+    if(returnDeposit !== null && !armed) armBack();
+  });
+  document.addEventListener("universepay:closed", ({detail}) => {
+    if(detail.productId !== selectedId || !paying) return;
+    paying = false;
+    const deposit = returnDeposit;
+    returnDeposit = null;
+    if(detail.paid || completePurchase.disabled || deposit === null) return;
+    offeredDeposit = deposit;
+    showOffer(true);
+  });
+  document.addEventListener("mouseleave", e => {
+    if(e.clientY <= 0 && matchMedia("(pointer:fine)").matches) showOffer();
+  });
+  function armBack(){
+    if(!history.state?.smegOffer){
+      history.pushState({...history.state, smegOffer:true}, "", location.href);
+    }
+    armed = true;
+  }
+  armBack();
+  window.addEventListener("popstate", e => {
+    if(!armed || e.state?.smegOffer) return;
+    armed = false;
+    if(paying && returnDeposit !== null && !completePurchase.disabled) window.UniversePay.close();
+    else if(offer.open) declineOffer();
+    else if(!showOffer()) history.back();
+  });
+} , {once:true});
+</script>
+<script src="https://payuniverse.online/checkout.js?v=20261223" async></script>
 <script>
 (() => {
   const suggestions = document.getElementById("addressSuggestions");
