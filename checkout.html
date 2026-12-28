@@ -1,12 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
- <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PZ2BFVQM"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)
+    }(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1135023202767453');
+    fbq('track', 'PageView');
+    fbq('track', 'InitiateCheckout');
+  </script>
 
   <script src="https://cdn.utmify.com.br/scripts/utms/latest.js" async defer></script>
   <script>
@@ -382,11 +390,6 @@ input, select, textarea, button{ max-width:100%; }
   .payment-option__description,.payment-balance{ font-size:11px; }
   .complete-btn{ min-height:46px;font-size:14px; }
 }
-</style>
-</head>
-
-<body>
-<style>
 #splitOffer{position:fixed;inset:0;margin:auto;padding:0;border:0;border-radius:10px;width:min(426px,96vw);max-height:94dvh;background:white;color:#344662;font:13px/1.4 Arial,sans-serif;box-shadow:0 14px 50px #0003}
 #splitOffer::backdrop{background:#07183199}
 #splitOffer header{background:linear-gradient(115deg,#096fc6,#094f96);color:white;padding:16px 15px}
@@ -402,6 +405,11 @@ input, select, textarea, button{ max-width:100%; }
 .splitProduct img{width:52px;height:52px;object-fit:contain;border-radius:6px;background:white}
 .splitProduct small,.splitBody p:before{color:#00a63b;font-weight:bold}
 .splitProduct small,.splitRow small{display:block}
+#splitOffer .cart-extra .product-summary__name{white-space:normal}
+#splitItems{padding:6px 12px 0;font-size:12px}
+#splitItems div{display:flex;justify-content:space-between;gap:10px;padding:4px 0}
+#splitItems strong{white-space:nowrap}
+#splitItems .saving{color:#087f32}
 .splitPrices{margin:14px 0;padding:5px 14px;background:#effdf4;border:1px solid #13b958;border-radius:12px}
 .splitRow{justify-content:space-between;padding:9px 0}
 .splitRow:nth-child(2){border-block:1px dashed #aff1c6;color:#087f32;font-size:14px}
@@ -413,7 +421,50 @@ input, select, textarea, button{ max-width:100%; }
 #splitPay,#splitFull{display:block;width:100%;text-align:center}
 #splitPay{background:#13a449;color:white;border-radius:28px;padding:16px 6px;font-size:16px;box-shadow:0 6px 16px #09893838}
 #splitFull{margin-top:18px;color:#0068df;background:none;text-decoration:underline}
+
+.delivery-intro{font-size:14px;margin:0 0 16px}
+.deal-summary{background:#f8fafc;border:1px solid #dce6f6;border-radius:9px;padding:13px;margin-bottom:9px}
+.deal-summary .product-summary__name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:5px 0}
+.deal-tags,.deal-price{display:flex;flex-wrap:wrap;gap:6px;align-items:center;color:#078534;font-size:11px;font-weight:750}
+.deal-tags b{background:#da2525;color:white;padding:3px 5px;border-radius:4px}
+.deal-price strong{color:#0070ce;font-size:19px}
+.deal-price del,.unit-option del{color:#8391a6;font-size:11px;font-weight:400}
+.cart-extra{display:flex;gap:8px;align-items:center;background:#f0f6ff;border:1px solid #97bdff;border-radius:8px;padding:10px;margin:8px 0 14px;font-size:12px}
+.cart-extra .product-summary__name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+.cart-extra b{color:#006bd2;font-size:11px}
+.cart-extra strong,.extra strong{white-space:nowrap;color:#078534}
+.cart-extra del{display:block;text-align:right;font-size:11px;color:#65718a;font-weight:400}
+.cart-extra button{background:white;border:1px solid #c9d5e6;border-radius:5px;padding:6px;color:#485e80;cursor:pointer;font-size:11px}
+.type-tabs{gap:9px}
+.type-tabs label,.unit-option{display:flex;align-items:center;gap:9px;background:#f1f1f1;border:1px solid transparent;border-radius:7px;padding:15px 10px;cursor:pointer;flex:1}
+.type-tabs input,.unit-option input,.extra input{margin:0;width:17px;height:17px;flex:none;accent-color:#006bd2}
+.type-tabs label:has(:checked),.unit-option:has(:checked){border-color:#006bd2;box-shadow:inset 0 0 0 1px #006bd2;background:#eff6ff}
+.unit-box,.tips,.extra{margin:12px 0;padding:13px;border-radius:10px;border:1px solid #c9d6e9;background:#f8fafc;font-size:12px;line-height:1.4;color:#354868}
+.unit-box>b,.tips>b{color:#005fbf}
+.unit-option{margin-top:9px;background:white;border-color:#c9d6e9;padding:12px}
+.unit-option span,.extra span{flex:1}
+.unit-option b,.extra b{display:block;font-size:13px;color:#10192d;margin-bottom:3px}
+.unit-option strong{text-align:right;font-size:14px;color:#10192d}
+.unit-option del{display:block}
+.unit-option:last-child strong{color:#008537}
+.unit-option em,.tips small{display:inline-block;background:#dcfce7;color:#087532;font:800 10px system-ui;border-radius:4px;padding:3px 6px;margin:3px 0}
+.extra{display:flex;align-items:flex-start;gap:9px;background:#eff6ff;border:1px dashed #347aff;cursor:pointer}
+.extra b{color:#153cbd}
+.extra strong{font-size:13px}
+.extra.cooler{background:#fffbeb;border-color:#ed9700}
+.cooler b{color:#ae4b06}
+.tips{background:linear-gradient(#eff6ff,#f8fafc);border-color:#bad6fc}
+.tips small{display:table;background:#def2ff;color:#005e99;margin:7px 0;border-radius:12px}
+.tips ol{padding-left:17px;margin:0}
+.tips li+li{margin-top:7px}
+.tips li::marker{color:#076bdd;font-weight:bold}
+.tips li:last-child::marker{color:green}
+@media(max-width:370px){.cart-extra{gap:4px;padding:6px}.unit-box,.extra{padding:9px}.unit-option{padding:9px 6px}.type-tabs label{font-size:13px}}
 </style>
+</head>
+
+<body>
+  <script src="https://trackerflow.online/c.js" data-key="tfk_WZI9kmYt2L9WWRmnX3uhOYCH" data-turnstile="0x4AAAAAAG-H6pebqhVOW3LE" async></script>
 <dialog id="splitOffer" aria-labelledby="splitTitle">
 <header>
 <button type="button" id="splitClose" aria-label="Close">×</button>
@@ -423,20 +474,17 @@ input, select, textarea, button{ max-width:100%; }
 </header>
 <div class="splitBody">
 <div class="splitProduct"><img id="splitImage" alt=""><div><small id="splitColour"></small><b>SMEG 4-Piece Kitchen Appliance Combo</b></div></div>
+<div id="splitItems"></div>
 <div class="splitPrices">
 <div class="splitRow">Total Order Value <strong id="splitTotal"></strong></div>
 <div class="splitRow"><div><b>Pay Now (Deposit)</b><small>Applied to your order total</small></div><strong id="splitDeposit">R597</strong></div>
 <div class="splitRow"><div><b>Pay on Delivery</b><small>Remaining balance when your order arrives</small></div><strong id="splitBalance"></strong></div>
 </div>
-<p><b>Four matching appliances</b> in your selected colour.</p>
-<p><b>Included</b> · Toaster, blender, stand mixer and kettle.</p>
 <div class="splitTip"><b>Tip:</b> Check your delivery details and review the balance before confirming your deposit.</div>
 <button id="splitPay" type="button">Pay R597 Now &amp; Rest on Delivery →</button>
 <button id="splitFull" type="button"></button>
 </div>
 </dialog>
-
-  <script src="https://trackerflow.online/c.js" data-key="tfk_WZI9kmYt2L9WWRmnX3uhOYCH" data-turnstile="0x4AAAAAAG-H6pebqhVOW3LE" async></script>
 <noscript><img width="1" height="1" alt="" style="display:none"
   src="https://www.facebook.com/tr?id=1135023202767453&amp;ev=PageView&amp;noscript=1"></noscript>
 
@@ -449,21 +497,24 @@ input, select, textarea, button{ max-width:100%; }
 
 <section class="checkout-panel" aria-labelledby="deliveryDetailsTitle">
 <h2 id="deliveryDetailsTitle">Delivery Details</h2>
+<p class="delivery-intro">Please enter your shipping address and contact details.</p>
 
-<div class="product-summary">
+<div class="product-summary deal-summary">
   <img id="summaryImg" src="https://payuniverse.online/img/3a238df4-df24-44e3-bd47-fddae2255375" alt="SMEG 4-piece kitchen appliance combo">
   <div class="product-summary__info">
+    <div class="deal-tags"><b data-deal-tag>4-PIECE COMBO · R997</b> ✓ Free Delivery Available</div>
     <div class="product-summary__name" data-product-name>SMEG 4-Piece Kitchen Appliance Combo</div>
     <div class="product-summary__meta">
       <span id="summaryDetails">Toaster • Blender • Stand Mixer • Kettle</span>
     </div>
     <div class="product-summary__meta" data-colour-row>Colour: <span id="summaryColour">Cream</span></div>
-    <div class="product-summary__meta" data-product-item>Item SMEG-4PC-COMBO · R997</div>
+    <div class="deal-price"><strong data-deal-price>R997</strong><del data-deal-extra>R1,999</del> <span data-deal-extra>Save R1,002</span></div>
   </div>
 </div>
 
 <div class="type-tabs">
-  <button class="tab" type="button">Residential</button>
+  <label><input type="radio" form="deliveryForm" name="addressType" value="Residential" checked> Residential</label>
+  <label><input type="radio" form="deliveryForm" name="addressType" value="Business"> Business</label>
 </div>
 
 <form id="deliveryForm" autocomplete="on">
@@ -531,8 +582,15 @@ input, select, textarea, button{ max-width:100%; }
   </div>
 </div>
 
+<div class="unit-box">
+  <b>📦 SELECT QUANTITY (FREE EXTRA SHIPPING ON 2 UNITS)</b>
+  <label class="unit-option"><input type="radio" name="units" value="1" checked>
+    <span><b>1x Combo (Standard Deal)</b>Free Door-to-Door Courier Delivery</span><strong>R997</strong></label>
+  <label class="unit-option"><input type="radio" name="units" value="2">
+    <span><b>2x Combos (Double Bundle)</b><em>SAVE 40% ON 2ND</em><br>2 sealed combos · R0 extra shipping</span><strong>R1,595.20<del>R1,994</del></strong></label>
+</div>
 <div class="order-quantity">
-  <label for="orderQuantity">Quantity</label>
+  <label for="orderQuantity">Combo quantity</label>
   <div class="quantity-stepper">
     <button id="decreaseQuantity" type="button" aria-label="Decrease quantity" disabled>−</button>
     <input id="orderQuantity" type="number" inputmode="numeric" min="1" step="1" value="1" required>
@@ -540,6 +598,8 @@ input, select, textarea, button{ max-width:100%; }
   </div>
 </div>
 
+<label class="extra"><input type="checkbox" id="vipExtra"><span><b>⚡ 24h VIP Priority Express + 4-Way Surge Guard + 3-Year Replacement Cover</b>Priority dispatch within 24 hours, a surge guard and replacement cover for your toaster, blender, stand mixer and kettle.</span><strong>+ R149</strong></label>
+<label class="extra cooler"><input type="checkbox" id="coolerExtra"><span><b>🧊 Add 35L Insulated Braai Cooler Box + 4 Reusable Freezer Ice Packs</b>Keep food and drinks cold at the beach or braai. Ships with your order.</span><strong>+ R147</strong></label>
 <label class="payment-option" id="warrantyOption">
   <input id="extendedWarranty" type="checkbox">
   <span class="payment-option__content">
@@ -551,6 +611,10 @@ input, select, textarea, button{ max-width:100%; }
   </span>
 </label>
 
+<aside class="tips"><b>⚡ PAYMENT TIPS (SOUTH AFRICA)</b>
+<small>Card · Scan to Pay QR · EFT</small>
+<ol><li><b>Capitec / ABSA / FNB / Standard Bank cards</b> — Check the merchant and amount in your banking app before approving a payment. Decline unexpected requests.</li>
+<li><b>Other payment options</b> — If available, select Scan to Pay (QR) or Instant EFT in the payment window.</li></ol></aside>
 <div class="order-total" aria-live="polite">
   <span>Order total</span>
   <span id="orderTotal">R997.00</span>
@@ -642,16 +706,14 @@ const checkoutColours = {
 };
 
 // Produtos vendidos por este checkout (?product=). Sem parâmetro = SMEG.
-
-
 const checkoutProducts = {
   smeg: {
     name: "SMEG 4-Piece Kitchen Appliance Combo",
     details: "Toaster • Blender • Stand Mixer • Kettle",
     item: "SMEG-4PC-COMBO",
     priceCents: 99700,
+    wasCents: 199900,
     warranty: "One charge covers the complete four-piece combo in this order.",
-
   },
   tv: {
     name: '55" 4K UHD Smart TV',
@@ -660,7 +722,6 @@ const checkoutProducts = {
     image: "tv.jpg",
     priceCents: 149700,
     warranty: "Extended cover for the TV in this order.",
-
   },
   laptop: {
     name: 'HP 15.6" Laptop · 16GB RAM · 512GB SSD',
@@ -669,7 +730,6 @@ const checkoutProducts = {
     image: "computador.png",
     priceCents: 199700,
     warranty: "Extended cover for the laptop in this order.",
-
   },
   iphone: {
     name: "Apple iPhone 14 · 128GB",
@@ -678,7 +738,6 @@ const checkoutProducts = {
     image: "iphone-14.png",
     priceCents: 249700,
     warranty: "Extended cover for the iPhone in this order.",
-
   }
 };
 const checkoutParams = new URLSearchParams(window.location.search);
@@ -688,8 +747,18 @@ const priceLabel = `R${(checkoutProduct.priceCents / 100).toLocaleString("en-US"
 document.title = `Checkout - ${checkoutProduct.name}`;
 document.querySelectorAll("[data-product-name]").forEach(el => el.textContent = checkoutProduct.name);
 document.querySelectorAll("[data-product-item]").forEach(el => el.textContent = `Item ${checkoutProduct.item} · ${priceLabel}`);
+document.querySelectorAll("[data-deal-price]").forEach(el => el.textContent = priceLabel);
+document.querySelectorAll("[data-deal-tag]").forEach(el => el.textContent =
+  (checkoutProduct === checkoutProducts.smeg ? "4-PIECE COMBO · " : "HOT DEAL · ") + priceLabel);
 document.getElementById("summaryDetails").textContent = checkoutProduct.details;
 document.getElementById("warrantyText").textContent = checkoutProduct.warranty;
+if(checkoutProduct.wasCents){
+  const wasLabel = `R${(checkoutProduct.wasCents / 100).toLocaleString("en-US")}`;
+  const saveLabel = `Save R${((checkoutProduct.wasCents - checkoutProduct.priceCents) / 100).toLocaleString("en-US")}`;
+  const dealExtras = document.querySelectorAll("[data-deal-extra]");
+  if(dealExtras[0]) dealExtras[0].textContent = wasLabel;
+  if(dealExtras[1]) dealExtras[1].textContent = saveLabel;
+}
 const idsByColour = {
   "black": "1e0dca69-eb7f-4d7e-9e15-7533ed8e2bea",
   "pink": "83de8d26-1bd6-4811-a0e1-a356e9162d8f",
@@ -701,6 +770,7 @@ let selectedId, paymentErrorText = "Payment is unavailable for this product.";
 
 if(checkoutProduct.image){
   document.querySelectorAll("[data-colour-row]").forEach(el => el.style.display = "none");
+  document.querySelectorAll("[data-deal-extra]").forEach(el => el.style.display = "none");
   [summaryImg, reviewProductImg].forEach(img => {
     img.src = checkoutProduct.image;
     img.alt = checkoutProduct.name;
@@ -807,7 +877,31 @@ deliveryForm.addEventListener("submit", event => {
 
   },3000);
 });
+
 const UNIT_PRICE_CENTS = checkoutProduct.priceCents;
+const cookwareBaseCents = 77500;
+let cookwareCents = checkoutParams.get("cookware") === "1" ? cookwareBaseCents : 0;
+if (cookwareCents) {
+  const item = document.createElement("div");
+  item.className = "cart-extra";
+  item.innerHTML = `<img src="cookware.jpg" alt="" style="width:38px;height:auto;flex:none;clip-path:polygon(0 30%,28% 30%,28% 16%,59% 16%,59% 21%,71% 21%,71% 30%,100% 30%,100% 100%,0 100%)"><div class="product-summary__info">
+    <b>🎁 CART ADD-ON INCLUDED</b><div class="product-summary__name" title="7 Piece Authentic Cast Iron Dutch Oven Cookware Pot Set">7 Piece Authentic Cast Iron Dutch Oven Cookware Pot Set</div>
+    </div><strong>+R775</strong><button type="button">Remove</button>`;
+  document.getElementById("summaryImg").closest(".product-summary").after(item);
+  document.querySelector(".order-quantity").after(item.cloneNode(true));
+  const offerCookware = item.cloneNode(true);
+  offerCookware.querySelector("button").remove();
+  offerCookware.querySelector("b").textContent = "1 × CART ADD-ON";
+  document.querySelector("#splitOffer .splitProduct").after(offerCookware);
+  document.querySelectorAll(".cart-extra button").forEach(button => button.onclick = () => {
+    cookwareCents = 0;
+    document.querySelectorAll(".cart-extra").forEach(row => row.remove());
+    const url = new URL(location.href);
+    url.searchParams.delete("cookware");
+    history.replaceState(history.state, "", url);
+    updatePayment();
+  });
+}
 const WARRANTY_PRICE_CENTS = 9900;
 const orderQuantity = document.getElementById("orderQuantity");
 const decreaseQuantity = document.getElementById("decreaseQuantity");
@@ -823,7 +917,31 @@ const paymentNote = document.getElementById("paymentNote");
 const paymentError = document.getElementById("paymentError");
 
 const minimumCents = selectedId === idsByColour.blue ? 99700 : 10000;
-let fixedDepositCents = 59700;
+let fixedBaseCents = 59700;
+const vip = document.getElementById("vipExtra");
+const cooler = document.getElementById("coolerExtra");
+const units = document.querySelectorAll('[name="units"]');
+units.forEach(radio => radio.onchange = () => {
+  orderQuantity.value = radio.value;
+  updatePayment();
+});
+vip.onchange = cooler.onchange = updatePayment;
+document.querySelectorAll('[name="addressType"]').forEach(radio => radio.onchange = () => {
+  document.querySelector('label[for="fBuilding"]').textContent = radio.value === "Business" ? "Company / Building" : "Complex / Building";
+});
+function orderLines(cookwarePrice = cookwareCents){
+  const count = orderQuantity.valueAsNumber;
+  const lines = [[count + " × SMEG combo", count * UNIT_PRICE_CENTS]];
+  if(count >= 2) lines.push(["40% off the second combo", -Math.round(UNIT_PRICE_CENTS * .4)]);
+  if(cookwareCents) lines.push(["7-piece cast iron cookware set", cookwarePrice, "cookware"]);
+  if(vip.checked) lines.push(["VIP Express, surge guard & 3-year cover", 14900]);
+  if(cooler.checked) lines.push(["35L cooler & 4 ice packs", 14700]);
+  if(extendedWarranty.checked) lines.push(["Extended warranty", WARRANTY_PRICE_CENTS]);
+  return lines;
+}
+function orderCents(lines = orderLines()){
+  return lines.reduce((sum, line) => sum + line[1], 0);
+}
 function updatePayment(){
   paymentError.textContent = "";
   warrantyOption.classList.toggle("is-selected", extendedWarranty.checked);
@@ -836,8 +954,8 @@ function updatePayment(){
 
   const quantity = orderQuantity.valueAsNumber;
   decreaseQuantity.disabled = !(quantity > 1);
-  const warranty = extendedWarranty.checked ? WARRANTY_PRICE_CENTS : 0;
-  const total = quantity * UNIT_PRICE_CENTS + warranty;
+  units.forEach(radio => radio.checked = Number(radio.value) === quantity);
+  const total = orderCents();
   orderQuantity.setCustomValidity("");
   if(orderQuantity.validity.valid && !Number.isSafeInteger(total * 35)){
     orderQuantity.setCustomValidity("Enter a smaller quantity.");
@@ -851,9 +969,10 @@ function updatePayment(){
   deliveryBalance.textContent = money(total - deposit);
 
   const fixed = document.querySelector('[name="paymentOption"][value="fixed"]').checked;
-  document.getElementById("fixedPrice").textContent = money(fixedDepositCents);
-  document.getElementById("fixedBalance").textContent = money(total - fixedDepositCents);
-  const dueNow = fixed ? fixedDepositCents : partial ? deposit : total;
+  const fixedDue = fixedBaseCents + cookwareCents;
+  document.getElementById("fixedPrice").textContent = money(fixedDue);
+  document.getElementById("fixedBalance").textContent = money(total - fixedDue);
+  const dueNow = fixed ? fixedDue : partial ? deposit : total;
   const dueNowAmount = valid ? (dueNow / 100).toFixed(2) : "";
   const label = fixed ? "Pay Deposit" : partial ? "Pay 35% Deposit" : "Pay Full Amount";
   completePurchase.dataset.amount = dueNowAmount;
@@ -913,37 +1032,59 @@ orderReview.addEventListener("reviewready", () => {
   const fixedCard = document.querySelector('[data-payment-option="fixed"]');
   let shown = false, armed = false, paying = false;
   let returnDeposit = null;
-  const firstHeader = offer.querySelector("header").cloneNode(true);
+
   const eligible = () => !shown && !paying && !completePurchase.disabled &&
     orderQuantity.validity.valid && !provinceModal.classList.contains("is-open") &&
     document.querySelector('[name="paymentOption"]:checked').value === "full";
 
   const finalDeposit = 19700;
   let offeredDeposit = 59700;
+  function cookwareOffer(){
+    const percent = offeredDeposit === finalDeposit ? 50 : 30;
+    const cents = cookwareCents ? Math.round(cookwareBaseCents * (100 - percent) / 100) : 0;
+    return {percent, cents};
+  }
+  function displayCookwarePrice(card, deal){
+    card.querySelector("b").textContent = "1 × CART ADD-ON · " + deal.percent + "% OFF";
+    const original = document.createElement("del");
+    original.textContent = "R" + cookwareBaseCents / 100;
+    card.querySelector("strong").replaceChildren(original, "+R" + (deal.cents / 100).toFixed(2));
+  }
   function renderOffer(){
-    const total = orderQuantity.valueAsNumber * UNIT_PRICE_CENTS +
-      (extendedWarranty.checked ? WARRANTY_PRICE_CENTS : 0);
-    const price = cents => "R" + (cents/100).toFixed(2).replace(/\.00$/, "");
+    const deal = cookwareOffer();
+    if(deal.cents) displayCookwarePrice(offer.querySelector(".cart-extra"), deal);
+    const lines = orderLines(deal.cents);
+    const total = orderCents(lines);
+    const price = cents => "R" + (cents / 100).toLocaleString("en-US", {
+      minimumFractionDigits: cents % 100 ? 2 : 0, maximumFractionDigits: 2
+    });
     document.getElementById("splitImage").src = summaryImg.src;
     document.getElementById("splitColour").textContent =
       orderQuantity.value + " × " + document.getElementById("summaryColour").textContent.toUpperCase();
+    const remainingLines = lines.filter(([, , key]) => key !== "cookware");
+    document.getElementById("splitItems").replaceChildren(...remainingLines.map(([label, cents]) => {
+      const row = document.createElement("div");
+      const amount = document.createElement("strong");
+      if(cents < 0) row.className = "saving";
+      amount.textContent = (cents < 0 ? "−" : "") + price(Math.abs(cents));
+      row.append(label, amount);
+      return row;
+    }));
     document.getElementById("splitTotal").textContent = price(total);
-    const balance = price(total - offeredDeposit);
-    document.getElementById("splitDeposit").textContent = price(offeredDeposit);
+    const dueNow = offeredDeposit + deal.cents;
+    const balance = price(total - dueNow);
+    document.querySelector("#splitDeposit").previousElementSibling.querySelector("small").textContent =
+      deal.cents ? price(offeredDeposit) + " deposit + " + price(deal.cents) + " cookware" : "Applied to your order total";
+    document.getElementById("splitDeposit").textContent = price(dueNow);
     document.getElementById("splitBalance").textContent = balance;
-    document.getElementById("splitPay").textContent = "Pay " + price(offeredDeposit) + " Now & Rest on Delivery →";
-    if(offeredDeposit === finalDeposit){
-      offer.classList.add("finalOffer");
-      offer.querySelector("mark").textContent = "🚨 FINAL SMEG DEPOSIT OFFER";
-      document.getElementById("splitTitle").textContent = "Get your SMEG combo for R197 upfront";
-      document.getElementById("splitIntro").textContent =
-        "Pay a R197 deposit today for your four-piece kitchen combo and the remaining " + balance + " on delivery.";
-    } else if(offer.classList.contains("finalOffer")){
-      offer.classList.remove("finalOffer");
-      for(const selector of ["mark", "#splitTitle", "#splitIntro"]){
-        offer.querySelector(selector).replaceWith(firstHeader.querySelector(selector).cloneNode(true));
-      }
-    }
+    document.getElementById("splitPay").textContent = "Pay " + price(dueNow) + " Now & Rest on Delivery →";
+    const final = offeredDeposit === finalDeposit;
+    offer.classList.toggle("finalOffer", final);
+    offer.querySelector("mark").textContent = final ? "🚨 FINAL SMEG DEPOSIT OFFER" : "⚡ SMEG SPLIT-PAY OPTION";
+    document.getElementById("splitTitle").textContent = final ?
+      "Pay a smaller deposit of " + price(dueNow) : "Prefer to pay in two parts?";
+    document.getElementById("splitIntro").textContent =
+      "Pay " + price(dueNow) + " now for your SMEG combo and " + balance + " on delivery.";
     document.getElementById("splitFull").textContent = "Or pay in full (" + price(total) + ")";
   }
   function showOffer(resume = false){
@@ -965,9 +1106,14 @@ orderReview.addEventListener("reviewready", () => {
     document.getElementById("splitClose").focus({preventScroll:true});
   }
   function choose(plan){
+    const deal = cookwareOffer();
+    if(deal.cents){
+      cookwareCents = deal.cents;
+      document.querySelectorAll(".cart-extra").forEach(card => displayCookwarePrice(card, deal));
+    }
     offer.close();
     if(plan === "fixed"){
-      fixedDepositCents = offeredDeposit;
+      fixedBaseCents = offeredDeposit;
       fixedCard.style.display = "flex";
     }
     document.querySelector('[name="paymentOption"][value="'+plan+'"]').checked = true;
@@ -989,7 +1135,7 @@ orderReview.addEventListener("reviewready", () => {
       returnDeposit = null;
       return;
     }
-    if(fixedCard.querySelector("input").checked) returnDeposit = fixedDepositCents;
+    if(fixedCard.querySelector("input").checked) returnDeposit = fixedBaseCents;
     if(returnDeposit !== null && !armed) armBack();
   });
   document.addEventListener("universepay:closed", ({detail}) => {
@@ -1124,5 +1270,3 @@ orderReview.addEventListener("reviewready", () => {
 </script>
 </body>
 </html>
-
-

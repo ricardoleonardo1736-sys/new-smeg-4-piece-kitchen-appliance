@@ -1,12 +1,23 @@
 <!doctype html>
 <html lang="pt">
 <head>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PZ2BFVQM"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
+  <!-- Facebook Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)
+    }(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+
+    fbq('init', '1135023202767453');
+    fbq('track', 'PageView');
+    fbq('track', 'ViewContent');
+  </script>
+  <!-- End Facebook Pixel Code -->
 
   <!-- UTMIFY SCRIPT -->
   <script
@@ -1767,6 +1778,49 @@
   .add-btn{ min-height: 44px; }
 }
 
+    /* ===== CART SUMMARY + COOKWARE OFFER ===== */
+    body:has(#cartSummary[open]){overflow:hidden}
+    #cartSummary{
+      position:fixed; inset:auto 0 0; margin:0 auto; width:min(480px,100%);
+      max-width:100%; max-height:95dvh; border:0; border-radius:18px 18px 0 0;
+      background:white; color:#10182c; padding:0 0 env(safe-area-inset-bottom);
+      box-shadow:0 -8px 36px #10182c38; font-size:14px; overscroll-behavior:contain;
+    }
+    #cartSummary::backdrop{background:#10182c90;backdrop-filter:blur(3px)}
+    .summary-row{display:flex;align-items:center;gap:8px;padding:14px 16px}
+    #summaryTitle{font-size:16px;font-weight:800}
+    .summary-count{background:#dcfce7;color:#116534;font-size:12px;padding:2px 7px;border-radius:12px}
+    .summary-close{margin-left:auto;border:0;background:#f1f5f9;color:#334155;
+      width:30px;height:30px;border-radius:50%;font:bold 18px sans-serif;cursor:pointer}
+    .summary-delivery{background:#f0fdf4;color:#116534;padding:8px 16px;font-size:13px;font-weight:700}
+    .summary-item{margin:14px 16px 14px;padding:10px 12px;gap:12px;background:#f8fafc;
+      border:1px solid #dfe7f3;border-radius:10px;line-height:1.3}
+    .summary-item img{border-radius:6px;object-fit:contain;background:white}
+    .summary-item strong{display:block;color:#076ed8;font-size:16px;margin-top:4px}
+    .summary-total{border-top:1px solid #dfe7f3;justify-content:space-between;padding-bottom:10px}
+    .summary-total strong{font-size:19px}
+    .summary-next{display:block;text-align:center;margin:0 16px;padding:15px 8px;line-height:20px;
+      background:var(--green);color:white;text-decoration:none;font-weight:800;font-size:15px;
+      border-radius:10px;box-shadow:0 5px 14px #178a3b40}
+    .cookware-offer{margin:0 16px 28px;padding:12px;background:#eff6ff;border:1px dashed #0877db;border-radius:12px}
+    .cookware-offer .summary-row{padding:8px 0 10px;font-size:13px;gap:10px;line-height:16px}
+    .cookware-offer strong{display:block;color:#178a3b;font-size:16px;margin-top:5px}
+    #toggleCookware{width:100%;padding:10px;background:white;color:#006acd;border:1px solid;border-radius:8px;font-weight:bold;cursor:pointer}
+    #toggleCookware[aria-pressed=true]{background:#006acd;color:white}
+    #cartSummary{line-height:1.2}
+    #cartSummary button{font-family:inherit}
+    #cartSummary > .summary-row:first-child{border-bottom:1px solid #dfe7f3}
+    .summary-delivery{border-bottom:1px solid #acfacb;font-size:12.5px}
+    .summary-item img,.cookware-thumb{flex:none;border:1px solid #dbe6f8;border-radius:7px;background:white}
+    #summaryName{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13.5px;line-height:17px}
+    .offer-label{display:inline-block;background:#076ed8;color:white;font-size:10px;line-height:16px;
+      padding:0 7px;border-radius:4px;font-weight:900;letter-spacing:.45px}
+    .cookware-thumb{width:52px;height:52px;display:grid;place-items:center}
+    .cookware-detail{display:block;color:#344560;font-size:11.5px;line-height:15px;margin-top:2px}
+    #toggleCookware{font-size:12.5px;line-height:15px}
+    #subtotalLabel{color:#344560}
+    .summary-note{text-align:center;color:#546988;font-size:11.5px;padding:10px 8px 16px;line-height:16px}
+    @media(max-width:370px){#summaryTitle{font-size:14px}.summary-count{font-size:10px}.summary-next{font-size:13px}}
 
   </style>
 </head>
@@ -1872,7 +1926,7 @@
           <path d="M12 17.3l-6.18 3.73 1.64-7.03L2 9.24l7.19-.62L12 2l2.81 6.62 7.19.62-5.46 4.76 1.64 7.03z"></path>
         </svg>
         <strong>4.7</strong>
-        <a class="reviews-link" href="#" aria-label="Reviews link">5976 Reviews</a>
+        <a class="reviews-link" href="#" aria-label="Reviews link">6 Reviews</a>
       </div>
     </section>
 
@@ -2356,14 +2410,7 @@
         </svg>
       </button>
 
-     <a
-  id="addToCartBtn"
-  href="checkout.html"
-  class="add-btn"
-  aria-label="Add to Cart"
-  target="_blank"
-  rel="noopener noreferrer"
->
+     <button type="button" id="addToCartBtn" class="add-btn" aria-haspopup="dialog" aria-controls="cartSummary">
   <svg class="cart-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <path d="M6 6h15l-2 9H7L6 6Z"></path>
     <path d="M6 6l-2-2H2"></path>
@@ -2371,9 +2418,34 @@
     <circle cx="18" cy="20" r="1"></circle>
   </svg>
   Add to Cart
-</a>
+</button>
 
   </footer>
+
+  <dialog id="cartSummary" aria-labelledby="summaryTitle">
+    <div class="summary-row">
+      <strong id="summaryTitle">🛒 Added to Your Cart</strong>
+      <b class="summary-count">1 Item</b>
+      <button class="summary-close" type="button" aria-label="Close">×</button>
+    </div>
+    <div class="summary-delivery">✓ Free Delivery Available</div>
+    <div class="summary-row summary-item">
+      <img src="smeg-cream.jpg" width="56" height="56" alt="">
+      <div><b id="summaryName"></b><strong id="bundlePrice"></strong></div>
+    </div>
+    <div class="cookware-offer">
+      <span class="offer-label">OPTIONAL ADD-ON · 7-PIECE SET</span>
+      <div class="summary-row"><span class="cookware-thumb"><img src="cookware.jpg" alt="" style="width:48px;height:auto;clip-path:polygon(0 30%,28% 30%,28% 16%,59% 16%,59% 21%,71% 21%,71% 30%,100% 30%,100% 100%,0 100%)"></span>
+        <div><b>7 Piece Authentic Cast Iron Dutch Oven Cookware Pot Set</b><span class="cookware-detail">Red cast iron · 3 pots with matching lids and a skillet</span><strong>+R 775</strong></div>
+      </div>
+      <button id="toggleCookware" type="button" aria-pressed="false">+ Add to My Box for Only +R 775</button>
+    </div>
+    <div class="summary-row summary-total" aria-live="polite"><span id="subtotalLabel">Order Subtotal (1 item)</span><strong data-summary-price></strong></div>
+    <a class="summary-next" href="checkout.html" target="_blank" rel="noopener noreferrer">
+      Proceed to Secure Checkout (<span data-summary-price></span>) ➜
+    </a>
+    <div class="summary-note">🔒 Online Checkout · 2-Year SMEG Appliance Warranty</div>
+  </dialog>
 
   <!-- Modal fullscreen -->
   <div class="modal" id="modal">
@@ -2424,7 +2496,8 @@ function chooseColour(colour){
   ];
   dots[0].setAttribute("aria-label", choice.name + " combo");
   selectedColourName.textContent = choice.name;
-  addToCartBtn.href = `checkout.html?colour=${encodeURIComponent(colour)}`;
+  const summaryItemImg = document.querySelector("#cartSummary .summary-item img");
+  if(summaryItemImg) summaryItemImg.src = choice.src;
 
   colourButtons.forEach(button => {
     const isSelected = button.dataset.colour === colour;
@@ -2698,6 +2771,55 @@ if(offerCards.length) selectOffer(0);
   el.textContent = isTomorrow ? "Get It Tomorrow!" : formatRange(start, end);
 })();
 
+// ===== Add to Cart + Cookware offer =====
+(function cartSummarySetup(){
+  const cartSummary = document.getElementById("cartSummary");
+  if(!cartSummary || !addToCartBtn) return;
+  const cookwareButton = document.getElementById("toggleCookware");
+  const summaryItemImg = cartSummary.querySelector(".summary-item img");
+  let cookwareSelected = false;
+
+  function checkoutUrl(){
+    const params = new URLSearchParams();
+    if(selectedColour) params.set("colour", selectedColour);
+    if(cookwareSelected) params.set("cookware", "1");
+    const query = params.toString();
+    return query ? "checkout.html?" + query : "checkout.html";
+  }
+
+  function renderCart(){
+    const base = Number(document.getElementById("productPrice").textContent.trim());
+    const total = base + (cookwareSelected ? 775 : 0);
+    document.getElementById("bundlePrice").textContent = "R " + base.toLocaleString("en-US");
+    cookwareButton.setAttribute("aria-pressed", String(cookwareSelected));
+    cookwareButton.textContent = cookwareSelected ? "Remove Cookware Set" : "+ Add to My Box for Only +R 775";
+    cartSummary.querySelector(".summary-count").textContent = cookwareSelected ? "2 Items" : "1 Item";
+    document.getElementById("subtotalLabel").textContent = cookwareSelected ? "Order Subtotal (2 items)" : "Order Subtotal (1 item)";
+    cartSummary.querySelectorAll("[data-summary-price]").forEach(el => el.textContent = "R " + total.toLocaleString("en-US"));
+    cartSummary.querySelector(".summary-next").href = checkoutUrl();
+  }
+
+  addToCartBtn.addEventListener("click", event => {
+    event.preventDefault();
+    document.getElementById("summaryName").textContent = document.getElementById("productTitle").textContent;
+    const choice = colourChoices[selectedColour];
+    if(choice && summaryItemImg) summaryItemImg.src = choice.src;
+    renderCart();
+    cartSummary.showModal();
+  });
+
+  cookwareButton.onclick = () => {
+    cookwareSelected = !cookwareSelected;
+    renderCart();
+  };
+  cartSummary.querySelector(".summary-close").onclick = () => cartSummary.close();
+  cartSummary.querySelector(".summary-next").onclick = () => cartSummary.close();
+  cartSummary.addEventListener("click", event => {
+    if (event.target !== cartSummary) return;
+    const rect = cartSummary.getBoundingClientRect();
+    if (event.clientY < rect.top || event.clientX < rect.left || event.clientX > rect.right) cartSummary.close();
+  });
+})();
 
   </script>
 </body>
